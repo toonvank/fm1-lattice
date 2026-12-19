@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8e7e1">
+  <title>Install LATTICE · M-VAVE FM-1</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="install.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><i></i>LATTICE</a>
+  <nav><a class="outlined" href="../">Try in browser ↗</a></nav>
+</header>
+<main class="install">
+  <h1>Install on your FM-1</h1>
+  <p>This replaces the firmware on the M-VAVE FM-1. Back up your patches and recordings first.
+    LATTICE v1.0 has passed emulator tests; physical hardware testing is still pending.</p>
+  <ol>
+    <li>Use desktop Chrome or Edge. Close other MIDI apps and tabs.</li>
+    <li>Connect one charged FM-1 by USB data cable. Leave it on until the update finishes.</li>
+    <li>Connect below and allow MIDI with SysEx. Check the detected model before choosing Install.</li>
+  </ol>
+  <section class="terminal">
+    <p id="message" role="status">Checking the v1.0 release…</p>
+    <button class="primary" id="connect" disabled>Connect FM-1</button>
+    <button class="primary" id="flash" hidden>Install LATTICE v1.0</button>
+  </section>
+  <p><a href="https://github.com/toonvank/fm1-lattice/releases/download/v1.0/lattice.fwsc">Download lattice.fwsc</a>
+    · <a href="https://github.com/toonvank/fm1-lattice/releases/tag/v1.0">Release notes &amp; checksum</a></p>
+  <details><summary>Connection and recovery</summary>
+    <p>If the FM-1 isn't found, check the USB cable and MIDI permissions, then close other MIDI apps and reconnect.
+    If the device is already in a compatible update mode, reconnect here to finish the write.
+    For LATTICE USB rescue, hold OCT− while powering on, then connect again.
+    <a href="https://github.com/toonvank/fm1-lattice#download-and-install">Full instructions</a>.</p>
+  </details>
+</main>
+<footer><a href="https://github.com/toonvank/fm1-lattice">Source &amp; controls ↗</a>
+  <a href="https://github.com/toonvank/fm1-lattice/blob/main/LICENSING.md">Credits &amp; licenses ↗</a></footer>
+</body>
+</html>

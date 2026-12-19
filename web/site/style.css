@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+:root{--accent:#fa4934;--ink:#191a1b;--paper:#e8e7e1;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0 auto;width:min(94%,990px);background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer,.intro,.tip,.model,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{padding:18px 0;border-bottom:1px solid #b5b4ac;font:600 14px var(--mono)}
+a{color:inherit;text-underline-offset:4px}
+nav{gap:26px}
+nav a,.brand{text-decoration:none}
+nav a:hover,.brand:hover,footer a:hover{color:#ab281b}
+.brand{font:bold 23px/1 Arial,sans-serif;letter-spacing:-.7px;gap:9px}
+.brand i{background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);position:relative;width:28px;height:23px}
+.brand i:after{content:"";position:absolute;inset:5px 0 11px;background:var(--accent)}
+.outlined,.primary{border-radius:5px;padding:10px 15px;border:1px solid}
+.primary{font:700 16px system-ui;background:var(--accent);border:0;padding:13px 22px;color:#160f0c;cursor:pointer;white-space:nowrap}
+.primary:hover{background:#ff6750}
+.primary:disabled{opacity:.55;cursor:default}
+.intro{margin:25px 0 21px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-1.3px}
+p,.tip{color:#535550;font-size:15px}
+.intro p{margin-top:5px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid #138bec;outline-offset:3px}
+#synth{padding:24px 26px 26px;border-radius:20px;background:linear-gradient(164deg,#36373b,#1a1b1d);color:#e8e9e7;
+  box-shadow:inset 0 2px 2px #ffffff38,0 6px #101113,0 16px 21px #1c1c1b33;font:600 12px var(--mono);user-select:none;-webkit-user-select:none}
+.top{display:grid;grid-template-columns:1fr minmax(252px,30%) 1.15fr;align-items:center;gap:4%}
+.model{font:12px var(--mono);letter-spacing:1px;color:#b1b1b1}
+.model b{font:bold 22px Arial;letter-spacing:-.5px;color:#f5f5ee}
+.display{background:#090909;border-radius:12px;padding:10px;box-shadow:0 1px 2px #fff3,inset 0 2px 3px #000}
+canvas{display:block;width:100%;image-rendering:pixelated;background:black url(display.png) center/cover}
+.knobs,.switches{display:grid;gap:9px 5px}
+.knobs{grid-template-columns:repeat(4,1fr)}
+.left .knobs,.left .switches{grid-template-columns:1fr 1fr}
+.left .knobs{margin:12px 0 16px}
+.left,.right{min-width:0}
+.right .knobs{margin-bottom:30px}
+.switches{grid-template-columns:repeat(6,1fr)}
+.dial{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;cursor:ns-resize;background:none;border:0;padding:0;touch-action:none}
+.dial i{display:block;width:clamp(38px,5.3vw,55px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#57595d 0%,#393b3e 69%,#141416 70%);
+  box-shadow:0 0 0 4px #121215,0 -1px 0 6px #606266,0 6px 6px 4px #1119;margin:5px 0;position:relative}
+.dial i:before{content:"";position:absolute;top:2%;left:47%;width:6%;height:34%;background:#faf9f2;transform-origin:50% 142%;transform:rotate(var(--angle,0deg))}
+.dial:hover,.dial:active{color:#ff826e}
+.switches button{min-width:0;border:1px solid #101113;border-radius:6px;box-shadow:0 3px #101113,inset 0 1px #ffffff21;background:#414247;
+  height:39px;font-size:clamp(10px,1.1vw,12px);padding:0;cursor:pointer;touch-action:none}
+.switches button.lit,.switches button:active{background:var(--accent);color:black;box-shadow:0 1px #111;transform:translateY(2px)}
+#keys{position:relative;display:flex;background:#111;border-radius:6px;padding:0;overflow:hidden;height:clamp(100px,14vw,145px);margin-top:24px;gap:2px;border:4px solid #111}
+#keys button{background:linear-gradient(#c9c9c3,#fbfbf5 40%,#eeeee8);flex:1;border:0;border-radius:0 0 4px 4px;
+  padding:0;box-shadow:inset 0 -7px #b8b8b2;cursor:pointer;touch-action:none}
+#keys .black{position:absolute;background:linear-gradient(90deg,#090909,#242426 18%,#161616 80%,#060606);
+  width:3.85%;transform:translateX(-50%);height:60%;box-shadow:inset 0 -7px #090909,0 4px 4px #0007}
+#keys .pattern{box-shadow:inset 0 -7px var(--accent)}
+#keys button:active,#keys .pressed{background:#ff624f;box-shadow:inset 0 -3px #991505}
+.tip{font-size:13px;margin:26px 0 30px}
+kbd{font:600 13px var(--mono);color:var(--ink)}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border-top:1px solid #b5b4ac;padding:25px 0}
+h2{font:700 15px var(--mono);margin-bottom:8px}
+footer{border:0;border-top:1px solid #b5b4ac;margin-top:8px;font-size:13px}
+.install{max-width:680px;margin:54px auto}
+.install h1{font-size:clamp(32px,5vw,47px);letter-spacing:-2px;margin-bottom:16px}
+.install p{font-size:16px}
+.install ol{margin:26px 0;padding-left:22px}
+.install li{margin:10px 0}
+.terminal{background:var(--ink);color:#faf9ef;padding:24px;border-radius:10px;margin:24px 0}
+.terminal p{font:15px/1.5 var(--mono);color:inherit;overflow-wrap:anywhere;white-space:pre-line}
+.terminal .primary{margin-top:20px}
+.install details{margin-top:28px;border-top:1px solid #b5b4ac;padding-top:16px}
+summary{cursor:pointer;font-weight:600;margin-bottom:10px}
+@media(max-width:850px){
+  canvas{image-rendering:auto}
+  #synth{padding:18px 14px}.top{grid-template-columns:1fr 240px 1.3fr;gap:2%}
+  .model span{display:none}.switches{grid-template-columns:repeat(4,1fr)}.right .knobs{margin-bottom:18px}
+}
+@media(max-width:680px){
+  body{width:min(96%,510px)}header{padding:14px 0}.brand{font-size:18px}.brand i{width:21px;height:19px}
+  nav{font-size:12px;gap:12px}.outlined{padding:8px}.intro{margin:16px 0;gap:6px}.intro p{font-size:12px}
+  h1{font-size:20px;letter-spacing:-.8px}.primary{padding:12px;font-size:14px}
+  .top{grid-template-columns:1fr 56%;gap:16px 8px}.right{grid-column:1/3}.model{display:none}
+  #synth{font-size:10px;padding:13px 10px 14px}.display{padding:5px}.dial i{width:34px}
+  .switches{grid-template-columns:repeat(6,1fr);gap:6px 4px}.switches button{height:34px;font-size:11px}
+  .left .knobs{margin:0 0 10px}.right .knobs{margin-bottom:12px}
+  #keys{margin-top:14px;gap:1px}.tip{display:block;margin:20px 4px}.tip span:last-child{display:none}
+  .guide{grid-template-columns:1fr;gap:18px;padding:20px 5px}footer{font-size:11px}.install{margin:26px 8px}
+}

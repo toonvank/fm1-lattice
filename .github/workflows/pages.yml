@@ -1,0 +1,48 @@
+name: Browser simulator and installer
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'lattice/**', 'firmware/**', 'tests/browser.mjs', 'tests/render.c', '.github/workflows/pages.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Install WebAssembly linker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+      - name: Compile simulator and verify the pinned release download
+        run: python3 web/build.py
+      - name: Compare native audio and simulate Web MIDI installs
+        run: node tests/browser.mjs
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: out/site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-24.04
+    concurrency: lattice-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publish

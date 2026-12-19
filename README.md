@@ -1,6 +1,11 @@
 # LATTICE for the M-VAVE FM-1
 
-[![FM-1 firmware](https://github.com/toonvank/fm1-lattice/actions/workflows/firmware.yml/badge.svg)](https://github.com/toonvank/fm1-lattice/actions/workflows/firmware.yml)
+[![Try in browser](docs/media/try.svg)](https://toonvank.github.io/fm1-lattice/)
+[![Install on FM-1](docs/media/install.svg)](https://toonvank.github.io/fm1-lattice/install/)
+
+**[Download v1.0 · lattice.fwsc](https://github.com/toonvank/fm1-lattice/releases/download/v1.0/lattice.fwsc)**
+· [Release notes](https://github.com/toonvank/fm1-lattice/releases/tag/v1.0)
+· [Controls](#play) · [Builds](https://github.com/toonvank/fm1-lattice/actions/workflows/firmware.yml)
 
 > A machine counting to infinity.\
 > Somewhere between the numbers,\
@@ -12,9 +17,17 @@ generates the entire performance in real time. No sample banks or computer neede
 
 **[Listen to MATRIX · 2:00](https://raw.githubusercontent.com/toonvank/fm1-lattice/main/docs/media/matrix.mp3)**
 · [Full SUITE · 10:04](https://raw.githubusercontent.com/toonvank/fm1-lattice/main/docs/media/suite.mp3)
-· [Download a build](#download-and-install) · [Controls](#play)
+· [Installation & recovery](#download-and-install)
 
-![LATTICE running MATRIX in fm1-live: a red playhead scans a binary score over a live waveform and six rhythm lanes](docs/media/matrix.png)
+[![LATTICE running MATRIX in fm1-live: a red playhead scans a binary score over a live waveform and six rhythm lanes](docs/media/matrix.png)](https://toonvank.github.io/fm1-lattice/)
+
+## Try it first
+
+Open the **[browser simulator](https://toonvank.github.io/fm1-lattice/)** and press **Start sound**.
+No keyboard, GitHub account or MIDI permission needed. Drag the dials vertically,
+play the keys with a mouse, touch or `A W S E D F T G Y H U J K`, and hold Shift
+for GLO. SAVE keeps a patch in your browser. The simulator runs the C synthesizer
+and panel compiled to WebAssembly, with no connection to your FM-1.
 
 ## Hear the parts
 
@@ -95,14 +108,16 @@ This is **experimental standalone firmware**. It has been tested on the host
 and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu), not yet on a physical
 FM-1. It installs in place of the current firmware, including OXIDE.
 
-1. Sign in to GitHub. Open [FM-1 firmware builds](https://github.com/toonvank/fm1-lattice/actions/workflows/firmware.yml)
-   and select a successful `main` run. Download **packages** under Artifacts.
-2. Extract `lattice.fwsc` and `SHA256SUMS` together. From that directory verify
-   with `sha256sum -c SHA256SUMS` on Linux.
-3. Back up the instrument first. Use a charged unit, a USB data cable and
-   stable power through the restart. From this source tree, with `mido` and
-   `python-rtmidi` installed, run `python3 tools/fm1_install.py /path/to/lattice.fwsc`.
-   The installer checks the package and asks before writing.
+1. Back up your instrument. Connect one charged FM-1 with a USB data cable.
+2. Open **[Install on FM-1](https://toonvank.github.io/fm1-lattice/install/)** in desktop
+   Chrome or Edge. Click **Connect FM-1** and allow MIDI with SysEx. The installer checks
+   the published release file and identifies your instrument before offering to write.
+3. Check the detected model, click **Install LATTICE v1.0** and keep the tab open
+   and instrument powered and connected until it restarts.
+
+**Command line:** download [lattice.fwsc and SHA256SUMS](https://github.com/toonvank/fm1-lattice/releases/tag/v1.0).
+Verify with `sha256sum -c SHA256SUMS` on Linux. From this source tree, with `mido`
+and `python-rtmidi` installed, run `python3 tools/fm1_install.py /path/to/lattice.fwsc`.
 
 The normal package and USB handshake identify as **`FM-1_5288423`**. For
 recovery hold **OCT−** while powering on until **LATTICE USB RESCUE** appears.
@@ -140,6 +155,12 @@ For emulator checks install Pillow and run
 `FM1_LIVE=/path/to/fm1-live python3 tests/emulator.py`. This exercises live
 keys, editing, effects, USB audio, recovery and a preset save across a reboot.
 Screenshots are written to `out/emu/`.
+
+**Browser build:** with Clang, LLD, GCC, Python 3 and Node 24, run `python3 web/build.py`,
+`node tests/browser.mjs` and `python3 -m http.server 8000 --directory out/site`.
+Open `http://localhost:8000/`. The [Pages workflow](.github/workflows/pages.yml) compares
+the WebAssembly output with native audio and exercises a simulated two-stage MIDI update.
+The installer serves only the release pinned in `web/site/release.json`.
 
 GPL-3.0-only. See [credits and licenses](LICENSING.md) for the platform,
 toolchain inputs and font.
