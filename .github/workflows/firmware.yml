@@ -1,0 +1,23 @@
+name: FM-1 firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  firmware:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v2
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      build: ./build_chip.sh
+      test: ./tests/run.sh
+      tests-block: true
+      packages: out/lattice.fwsc
