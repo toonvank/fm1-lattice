@@ -1,7 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-#ifndef __wasm__
 #include "board.h"
-#endif
 #include "engine.h"
 
 static Engine audio;
@@ -207,7 +205,6 @@ static void button(unsigned id)
 
 #include "panel.h"
 
-#ifndef __wasm__
 static void app_main(void)
 {
     uint32_t sensed = 0, previous = 0, draw_at = 0;
@@ -265,4 +262,3 @@ static void app_main(void)
         if (dirty && !keys && fm1_ms - changed > 500u) flush_store();
     }
 }
-#endif

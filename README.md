@@ -1,6 +1,6 @@
 # LATTICE for the M-VAVE FM-1
 
-[![Try in browser](docs/media/try.svg)](https://toonvank.github.io/fm1-lattice/)
+[![Try in browser](docs/media/try.svg)][emu]
 [![Install on FM-1](docs/media/install.svg)](https://toonvank.github.io/fm1-lattice/install/)
 
 **[Download v1.0 · lattice.fwsc](https://github.com/toonvank/fm1-lattice/releases/download/v1.0/lattice.fwsc)**
@@ -19,15 +19,16 @@ generates the entire performance in real time. No sample banks or computer neede
 · [Full SUITE · 10:04](https://raw.githubusercontent.com/toonvank/fm1-lattice/main/docs/media/suite.mp3)
 · [Installation & recovery](#download-and-install)
 
-[![LATTICE running MATRIX in fm1-live: a red playhead scans a binary score over a live waveform and six rhythm lanes](docs/media/matrix.png)](https://toonvank.github.io/fm1-lattice/)
+[![LATTICE running MATRIX in fm1-live: a red playhead scans a binary score over a live waveform and six rhythm lanes](docs/media/matrix.png)][emu]
+
+[emu]: https://joakimeriksson.github.io/fm1-emu/?package=https%3A%2F%2Ftoonvank.github.io%2Ffm1-lattice%2Flattice.fwsc&name=LATTICE%20v1.0#play
 
 ## Try it first
 
-Open the **[browser simulator](https://toonvank.github.io/fm1-lattice/)** and press **Start sound**.
-No keyboard, GitHub account or MIDI permission needed. Drag the dials vertically,
-play the keys with a mouse, touch or `A W S E D F T G Y H U J K`, and hold Shift
-for GLO. SAVE keeps a patch in your browser. The simulator runs the C synthesizer
-and panel compiled to WebAssembly, with no connection to your FM-1.
+Open **[LATTICE in FM-1 Emulator][emu]** and press **Start**. Joakim Eriksson’s
+emulator runs the same v1.0 firmware you can install on the keyboard. No FM-1,
+account or manual download needed. Drag or scroll a knob, tap the on-screen
+keys or play with `A W S E D F T G Y H U J K`.
 
 ## Hear the parts
 
@@ -109,11 +110,10 @@ and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu), not yet on a physic
 FM-1. It installs in place of the current firmware, including OXIDE.
 
 1. Back up your instrument. Connect one charged FM-1 with a USB data cable.
-2. Open **[Install on FM-1](https://toonvank.github.io/fm1-lattice/install/)** in desktop
-   Chrome or Edge. Click **Connect FM-1** and allow MIDI with SysEx. The installer checks
-   the published release file and identifies your instrument before offering to write.
-3. Check the detected model, click **Install LATTICE v1.0** and keep the tab open
-   and instrument powered and connected until it restarts.
+2. Open the **[FM-1 Dock installer for LATTICE](https://toonvank.github.io/fm1-lattice/install/)**
+   in desktop Chrome or Edge. Click **Install LATTICE v1.0 on my FM-1** and allow MIDI with SysEx.
+3. Check the detected firmware and confirm the installation. Keep the tab open
+   and the FM-1 powered and connected until it restarts.
 
 **Command line:** download [lattice.fwsc and SHA256SUMS](https://github.com/toonvank/fm1-lattice/releases/tag/v1.0).
 Verify with `sha256sum -c SHA256SUMS` on Linux. From this source tree, with `mido`
@@ -156,11 +156,11 @@ For emulator checks install Pillow and run
 keys, editing, effects, USB audio, recovery and a preset save across a reboot.
 Screenshots are written to `out/emu/`.
 
-**Browser build:** with Clang, LLD, GCC, Python 3 and Node 24, run `python3 web/build.py`,
-`node tests/browser.mjs` and `python3 -m http.server 8000 --directory out/site`.
-Open `http://localhost:8000/`. The [Pages workflow](.github/workflows/pages.yml) compares
-the WebAssembly output with native audio and exercises a simulated two-stage MIDI update.
-The installer serves only the release pinned in `web/site/release.json`.
+**Browser tools:** the [Pages workflow](.github/workflows/pages.yml) serves the
+release pinned in `web/site/release.json` to [fm1-emu](https://github.com/joakimeriksson/fm1-emu)
+and the unmodified [fm1-dock installer](https://github.com/joakimeriksson/fm1-dock/tree/2358f4f54eb515f7dc9096b0ee8c732c1b96ac8e/docs/install).
+Run `python3 web/build.py` and `node tests/browser.mjs` (Node 24) to verify the
+downloads and simulate installation, cancellation and recovery over Web MIDI.
 
 GPL-3.0-only. See [credits and licenses](LICENSING.md) for the platform,
 toolchain inputs and font.
